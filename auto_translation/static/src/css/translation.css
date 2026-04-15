@@ -1,0 +1,154 @@
+/* ── Auto Translation — backend styles ─────────────────────────────── */
+
+.o_field_progressbar .o_progress {
+    height: 18px;
+    border-radius: 3px;
+    background-color: #e9ecef;
+}
+.o_field_progressbar .o_progress .o_progress_value {
+    border-radius: 3px;
+    background-color: #28a745;
+    transition: width 0.4s ease;
+}
+
+/* ── Dashboard ──────────────────────────────────────────────────────── */
+.o_at_dashboard {
+    padding: 24px;
+    background: var(--color-background-tertiary, #f8f9fa);
+    min-height: 100%;
+}
+.o_at_dashboard_loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+}
+.o_at_dashboard_header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border-tertiary, #dee2e6);
+}
+.o_at_dashboard_title h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+.o_at_dashboard_title p {
+    margin: 0;
+    font-size: 14px;
+}
+.o_at_kpi_row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.o_at_kpi_card {
+    background: var(--color-background-primary, #ffffff);
+    border: 0.5px solid var(--color-border-tertiary, #dee2e6);
+    border-radius: 10px;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.o_at_kpi_card.o_at_kpi_success { border-left: 3px solid #28a745; }
+.o_at_kpi_card.o_at_kpi_danger  { border-left: 3px solid #dc3545; }
+.o_at_kpi_card.o_at_kpi_info    { border-left: 3px solid #0d6efd; }
+.o_at_kpi_value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+}
+.o_at_kpi_value_sm {
+    font-size: 18px;
+    font-weight: 600;
+}
+.o_at_kpi_label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.o_at_section {
+    background: var(--color-background-primary, #ffffff);
+    border: 0.5px solid var(--color-border-tertiary, #dee2e6);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+.o_at_section h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: var(--color-text-primary);
+}
+.o_at_progress_wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+.o_at_progress_wrap .progress { flex: 1; }
+.o_at_recent_table {
+    margin: 0;
+    font-size: 13.5px;
+}
+.o_at_recent_table thead th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    border-bottom-width: 1px;
+}
+.o_at_recent_row {
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.o_at_recent_row:hover {
+    background: var(--color-background-secondary, #f8f9fa);
+}
+.o_at_empty {
+    text-align: center;
+    padding: 32px 0;
+}
+
+/* ── Real-time live progress bar ───────────────────────────────────── */
+.o_at_live_progress_wrapper {
+    margin: 12px 16px;
+    padding: 14px 18px;
+    background: var(--color-background-secondary, #f1f3f4);
+    border: 1px solid var(--color-border-tertiary, #dee2e6);
+    border-radius: 8px;
+}
+.o_at_live_progress_label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+.o_at_live_pct {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--color-text-primary);
+    min-width: 44px;
+}
+.o_at_live_bar_track {
+    height: 14px;
+    background: #dee2e6;
+    border-radius: 7px;
+    overflow: hidden;
+}
+.o_at_live_bar_fill {
+    height: 100%;
+    background: #0d6efd;
+    border-radius: 7px;
+    transition: width 0.6s ease;
+}

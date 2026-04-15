@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_translation_wizard_form" model="ir.ui.view">
+        <field name="name">translation.wizard.form</field>
+        <field name="model">translation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Auto Translation Wizard">
+
+                <!-- Required by Odoo 17 modifier validator -->
+                <field name="state" invisible="1"/>
+                <field name="error_log" invisible="1"/>
+                <field name="progress" invisible="1"/>
+
+                <!-- Status banners -->
+                <div class="alert alert-success mb-0" invisible="state != 'done'">
+                    Translation completed successfully. You can now download
+                    or import the translated file into Odoo.
+                </div>
+                <div class="alert alert-warning mb-0" invisible="state != 'error'">
+                    Translation completed with errors. Review the Error Log below.
+                </div>
+
+                <sheet>
+
+                    <group string="Source File">
+                        <field name="source_file"
+                               filename="source_filename"
+                               widget="binary"
+                               string="Source .po File"
+                               readonly="state != 'draft'"/>
+                        <field name="source_filename" invisible="1"/>
+                    </group>
+
+                    <group string="Translation Settings">
+                        <group>
+                            <field name="language_id"
+                                   options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="country_id"
+                                   options="{'no_create': True}"
+                                   readonly="state != 'draft'"/>
+                            <field name="engine"
+                                   readonly="state != 'draft'"/>
+                            <field name="overwrite_existing"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="locale_code" readonly="1"/>
+                            <field name="odoo_version" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Real-time progress: widget animates 0→100 as RPC returns -->
+                    <group string="Progress" invisible="state == 'draft'">
+                        <field name="progress"
+                               widget="progressbar"
+                               nolabel="1"
+                               colspan="2"/>
+                        <field name="translated_strings"/>
+                        <field name="skipped_strings"/>
+                        <field name="total_strings"/>
+                    </group>
+
+                    <group string="Result" invisible="state != 'done'">
+                        <field name="translated_file"
+                               filename="translated_filename"
+                               widget="binary"
+                               string="Translated .po File"
+                               readonly="1"/>
+                        <field name="translated_filename" invisible="1"/>
+                    </group>
+
+                    <group string="Error Log" invisible="not error_log">
+                        <field name="error_log"
+                               nolabel="1"
+                               widget="text"
+                               readonly="1"
+                               colspan="2"/>
+                    </group>
+
+                </sheet>
+
+                <footer>
+                    <button string="Translate"
+                            type="object"
+                            name="action_translate"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            data-hotkey="v"/>
+
+                    <button string="Download Translated File"
+                            type="object"
+                            name="action_download"
+                            class="btn-primary"
+                            invisible="state != 'done'"/>
+
+                    <button string="Import into Odoo"
+                            type="object"
+                            name="action_import_to_odoo"
+                            class="btn-secondary"
+                            invisible="state != 'done'"
+                            confirm="This will overwrite existing translations for this locale in Odoo. Make sure the language is activated under Settings &gt; Languages. Continue?"/>
+
+                    <!-- Feature 3: View Translation History button after completion -->
+                    <button string="View Translation History"
+                            type="object"
+                            name="action_view_history"
+                            class="btn-secondary"
+                            invisible="state == 'draft'"/>
+
+                    <button string="Translate Another File"
+                            type="object"
+                            name="action_reset"
+                            class="btn-secondary"
+                            invisible="state == 'draft'"/>
+
+                    <button string="Close"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="action_translation_wizard" model="ir.actions.act_window">
+        <field name="name">Translate .po File</field>
+        <field name="res_model">translation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

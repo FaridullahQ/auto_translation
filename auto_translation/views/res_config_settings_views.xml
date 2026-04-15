@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_auto_translation" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.auto.translation</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="15"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Auto Translation"
+                     name="auto_translation"
+                     data-string="Auto Translation">
+
+                    <block title="Hugging Face">
+                        <setting string="API Token"
+                                 help="Token for the Hugging Face Inference API. Get a free token at huggingface.co/settings/tokens and enable the Make calls to Inference Providers permission."
+                                 id="auto_translation_hf_token">
+                            <field name="auto_translation_hf_api_token"
+                                   password="True"
+                                   placeholder="hf_xxxxxxxxxxxx"/>
+                        </setting>
+                    </block>
+
+                    <block title="DeepL">
+                        <setting string="API Key"
+                                 help="API key for the DeepL translation service. Obtain one at deepl.com/pro-api. DeepL offers a free tier with up to 500,000 characters per month."
+                                 id="auto_translation_deepl_key">
+                            <field name="auto_translation_deepl_api_key"
+                                   password="True"
+                                   placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx"/>
+                        </setting>
+                        <setting string="Free Account"
+                                 help="Enable if your DeepL account is on the free tier. Routes requests to api-free.deepl.com instead of api.deepl.com."
+                                 id="auto_translation_deepl_free">
+                            <field name="auto_translation_deepl_is_free"/>
+                        </setting>
+                    </block>
+
+                    <block title="General">
+                        <setting string="Default Translation Engine"
+                                 help="Engine pre-selected when the translation wizard is opened. Can be changed per translation job."
+                                 id="auto_translation_default_engine">
+                            <field name="auto_translation_default_engine"/>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

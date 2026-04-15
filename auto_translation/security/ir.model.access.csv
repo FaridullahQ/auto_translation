@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_translation_wizard_user,translation.wizard user,model_translation_wizard,base.group_user,1,1,1,1
+access_auto_translation_history_user,auto.translation.history user,model_auto_translation_history,base.group_user,1,1,1,0
+access_auto_translation_history_manager,auto.translation.history manager,model_auto_translation_history,base.group_system,1,1,1,1
+access_auto_translation_dashboard,auto.translation.dashboard,model_auto_translation_dashboard,base.group_user,1,1,1,1

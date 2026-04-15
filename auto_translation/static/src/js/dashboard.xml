@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="auto_translation.Dashboard" owl="1">
+        <div class="o_action o_at_dashboard">
+
+            <!-- Loading state -->
+            <div t-if="state.loading" class="o_at_dashboard_loading">
+                <div class="spinner-border text-primary" role="status"/>
+                <span class="ms-3 text-muted">Loading dashboard...</span>
+            </div>
+
+            <div t-else="">
+
+                <!-- Header -->
+                <div class="o_at_dashboard_header">
+                    <div class="o_at_dashboard_title">
+                        <h2>Auto Translation Dashboard</h2>
+                        <p class="text-muted">Overview of all translation jobs and activity</p>
+                    </div>
+                    <div class="o_at_dashboard_actions">
+                        <button class="btn btn-primary" t-on-click="openWizard">
+                            Translate .po File
+                        </button>
+                        <button class="btn btn-secondary ms-2" t-on-click="openHistory">
+                            View All History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="o_at_kpi_row">
+                    <div class="o_at_kpi_card">
+                        <div class="o_at_kpi_value" t-esc="state.total_jobs"/>
+                        <div class="o_at_kpi_label">Total Jobs</div>
+                    </div>
+                    <div class="o_at_kpi_card o_at_kpi_success">
+                        <div class="o_at_kpi_value" t-esc="state.done_jobs"/>
+                        <div class="o_at_kpi_label">Completed</div>
+                    </div>
+                    <div class="o_at_kpi_card o_at_kpi_danger">
+                        <div class="o_at_kpi_value" t-esc="state.error_jobs"/>
+                        <div class="o_at_kpi_label">With Errors</div>
+                    </div>
+                    <div class="o_at_kpi_card o_at_kpi_info">
+                        <div class="o_at_kpi_value" t-esc="state.total_strings"/>
+                        <div class="o_at_kpi_label">Strings Translated</div>
+                    </div>
+                    <div class="o_at_kpi_card">
+                        <div class="o_at_kpi_value o_at_kpi_value_sm" t-esc="state.top_language"/>
+                        <div class="o_at_kpi_label">Top Language</div>
+                    </div>
+                    <div class="o_at_kpi_card">
+                        <div class="o_at_kpi_value o_at_kpi_value_sm" t-esc="state.top_engine"/>
+                        <div class="o_at_kpi_label">Engine Used</div>
+                    </div>
+                </div>
+
+                <!-- Success rate bar -->
+                <div t-if="state.total_jobs > 0" class="o_at_section">
+                    <h5>Success Rate</h5>
+                    <div class="o_at_progress_wrap">
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success"
+                                 t-attf-style="width: {{ successRate }}%">
+                                <t t-esc="successRate"/>%
+                            </div>
+                        </div>
+                        <span class="text-muted ms-3 small">
+                            <t t-esc="state.done_jobs"/> of <t t-esc="state.total_jobs"/> jobs completed successfully
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Recent jobs -->
+                <div class="o_at_section">
+                    <h5>Recent Translation Jobs</h5>
+                    <div t-if="state.recent.length === 0" class="o_at_empty">
+                        <p class="text-muted">No translation jobs yet. Click <strong>Translate .po File</strong> to get started.</p>
+                    </div>
+                    <table t-else="" class="o_at_recent_table table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Job</th>
+                                <th>Language</th>
+                                <th>Locale</th>
+                                <th>Engine</th>
+                                <th>Translated</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.recent" t-as="job" t-key="job.id">
+                                <tr class="o_at_recent_row" t-on-click="() => openHistoryRecord(job.id)">
+                                    <td t-esc="job.name"/>
+                                    <td t-esc="job.language"/>
+                                    <td><span class="badge text-bg-light" t-esc="job.locale"/></td>
+                                    <td><span class="badge text-bg-secondary" t-esc="job.engine"/></td>
+                                    <td>
+                                        <t t-esc="job.translated"/>
+                                        <span class="text-muted"> / <t t-esc="job.total"/></span>
+                                    </td>
+                                    <td>
+                                        <span t-attf-class="badge {{ job.state === 'done' ? 'text-bg-success' : job.state === 'error' ? 'text-bg-danger' : 'text-bg-warning' }}">
+                                            <t t-esc="job.state"/>
+                                        </span>
+                                    </td>
+                                    <td t-esc="job.date"/>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

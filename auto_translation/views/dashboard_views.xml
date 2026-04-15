@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Client action that loads the OWL dashboard component -->
+    <record id="action_auto_translation_dashboard" model="ir.actions.client">
+        <field name="name">Auto Translation</field>
+        <field name="tag">auto_translation_dashboard</field>
+    </record>
+
+</odoo>

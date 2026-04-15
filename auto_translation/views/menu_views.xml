@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root menu — action points to dashboard so clicking the app icon
+         opens the dashboard by default -->
+    <menuitem id="menu_auto_translation_root"
+              name="Auto Translation"
+              action="action_auto_translation_dashboard"
+              sequence="-3"/>
+
+    <!-- Dashboard (first child, sequence 1) -->
+    <menuitem id="menu_auto_translation_dashboard"
+              name="Dashboard"
+              parent="menu_auto_translation_root"
+              action="action_auto_translation_dashboard"
+              sequence="1"/>
+
+    <!-- Translate .po File -->
+    <menuitem id="menu_auto_translation_wizard"
+              name="Translate .po File"
+              parent="menu_auto_translation_root"
+              action="action_translation_wizard"
+              sequence="2"/>
+
+    <!-- Translation History -->
+    <menuitem id="menu_auto_translation_history"
+              name="Translation History"
+              parent="menu_auto_translation_root"
+              action="action_auto_translation_history"
+              sequence="3"/>
+
+</odoo>

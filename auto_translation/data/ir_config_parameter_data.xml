@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        noupdate="1" is CRITICAL for API key records.
+        Without it, every module upgrade overwrites the saved token with empty string.
+    -->
+    <data noupdate="1">
+        <record id="param_hf_api_token" model="ir.config_parameter">
+            <field name="key">auto_translation.hf_api_token</field>
+            <field name="value"></field>
+        </record>
+        <record id="param_deepl_api_key" model="ir.config_parameter">
+            <field name="key">auto_translation.deepl_api_key</field>
+            <field name="value"></field>
+        </record>
+    </data>
+
+    <data noupdate="0">
+        <record id="param_deepl_is_free" model="ir.config_parameter">
+            <field name="key">auto_translation.deepl_is_free_account</field>
+            <field name="value">True</field>
+        </record>
+        <record id="param_default_engine" model="ir.config_parameter">
+            <field name="key">auto_translation.default_engine</field>
+            <field name="value">huggingface</field>
+        </record>
+    </data>
+</odoo>
