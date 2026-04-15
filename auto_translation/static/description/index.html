@@ -1,300 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Auto Translation — Odoo 17</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; line-height: 1.7; color: #2d3748; background: #fff; }
+<head><meta charset="UTF-8"/></head>
+<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.6;color:#2d3748;background:#fff;margin:0;padding:0;">
 
-        .hero { width: 100%; height: 110px; overflow: hidden; background: #0f0830; }
-        .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; }
-
-        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-        .section { padding: 38px 0; border-bottom: 1px solid #e8ecef; }
-        .section:last-child { border-bottom: none; }
-
-        h2 { font-size: 20px; font-weight: 700; color: #1a0a4a; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 3px solid #7c3aed; display: inline-block; }
-        h3 { font-size: 14px; font-weight: 600; color: #2d3748; margin: 14px 0 5px; }
-        p  { margin-bottom: 10px; color: #4a5568; }
-        code { background: #f1f0ff; color: #5b21b6; padding: 1px 6px; border-radius: 4px; font-size: 13px; }
-
-        .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-        .badge { padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-        .badge-purple { background: #ede9fe; color: #5b21b6; }
-        .badge-green  { background: #d1fae5; color: #065f46; }
-        .badge-blue   { background: #dbeafe; color: #1e40af; }
-        .badge-yellow { background: #fef3c7; color: #92400e; }
-
-        .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; margin-top: 6px; }
-        .feature-card { background: #f8f7ff; border: 1px solid #ede9fe; border-left: 4px solid #7c3aed; border-radius: 8px; padding: 13px 15px; }
-        .feature-card h3 { margin: 0 0 4px; font-size: 13px; color: #5b21b6; }
-        .feature-card p  { margin: 0; font-size: 12.5px; color: #6b7280; }
-
-        .engine-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
-        .engine-card { border-radius: 10px; padding: 18px; border: 1px solid #e2e8f0; }
-        .engine-card.hf    { background: #f8f7ff; border-color: #c4b5fd; }
-        .engine-card.deepl { background: #f0fdf4; border-color: #86efac; }
-        .engine-card h3 { margin: 0 0 8px; font-size: 15px; }
-        .engine-card.hf h3    { color: #6d28d9; }
-        .engine-card.deepl h3 { color: #16a34a; }
-        .engine-card ul { padding-left: 15px; font-size: 13px; color: #4a5568; }
-        .engine-card ul li { margin-bottom: 3px; }
-
-        .screenshots { display: flex; flex-direction: column; gap: 26px; margin-top: 6px; }
-        .screenshot-item p   { font-size: 11.5px; color: #7c3aed; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-        .screenshot-item img { width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-
-        .steps { margin-top: 6px; }
-        .step { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
-        .step-num { flex-shrink: 0; width: 28px; height: 28px; background: #7c3aed; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
-        .step-body h3 { margin: 2px 0 3px; font-size: 14px; }
-        .step-body p  { margin: 0; font-size: 13px; color: #6b7280; }
-        .code-block { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 11px 15px; font-family: 'Courier New', monospace; font-size: 13px; margin: 7px 0; }
-
-        .lang-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-        .lang-table th { background: #7c3aed; color: #fff; padding: 8px 12px; text-align: left; font-weight: 600; }
-        .lang-table td { padding: 7px 12px; border-bottom: 1px solid #e8ecef; color: #4a5568; }
-        .lang-table tr:nth-child(even) td { background: #f9f8ff; }
-
-        .trouble-item { background: #fff7ed; border: 1px solid #fed7aa; border-left: 4px solid #f97316; border-radius: 8px; padding: 11px 15px; margin-bottom: 10px; }
-        .trouble-item h3 { color: #c2410c; font-size: 13px; margin: 0 0 3px; }
-        .trouble-item p  { margin: 0; font-size: 12.5px; color: #7c2d12; }
-
-        .changelog-item { border-left: 3px solid #7c3aed; padding-left: 15px; margin-bottom: 18px; }
-        .changelog-item .version { font-size: 13px; font-weight: 700; color: #7c3aed; margin-bottom: 4px; }
-        .changelog-item ul { padding-left: 15px; font-size: 13px; color: #4a5568; }
-        .changelog-item ul li { margin-bottom: 2px; }
-
-        .support-card { background: linear-gradient(135deg, #1a0845, #2d0a6a); border-radius: 12px; padding: 26px; color: #fff; margin-top: 6px; }
-        .support-card h3 { color: #c4b5fd; margin: 0 0 14px; font-size: 16px; }
-        .support-row { display: flex; flex-wrap: wrap; gap: 18px; }
-        .support-item { font-size: 13px; color: #e2d9ff; }
-        .support-item strong { color: #a78bfa; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 1px; }
-
-        .footer { background: #0f0830; color: #94a3b8; text-align: center; padding: 18px; font-size: 12.5px; }
-        .footer strong { color: #c4b5fd; }
-
-        @media (max-width: 600px) {
-            .engine-row { grid-template-columns: 1fr; }
-            .feature-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-</head>
-<body>
-
-<div class="hero">
-    <img src="banner.png" alt="Auto Translation for Odoo 17"/>
+<!-- Slim Banner -->
+<div style="width:100%;height:110px;overflow:hidden;background:#0f0830;">
+    <img src="banner.png" alt="Auto Translation" style="width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;"/>
 </div>
 
-<div class="container">
+<div style="max-width:900px;margin:0 auto;padding:0 20px;">
 
-    <div class="section">
-        <h2>Overview</h2>
-        <div class="badges">
-            <span class="badge badge-purple">Odoo 17</span>
-            <span class="badge badge-green">Community &amp; Enterprise</span>
-            <span class="badge badge-blue">50+ Languages</span>
-            <span class="badge badge-yellow">Free — LGPL-3</span>
+    <!-- Overview -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Overview</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <span style="background:#ede9fe;color:#5b21b6;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;">Odoo 17</span>
+            <span style="background:#d1fae5;color:#065f46;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;">Community &amp; Enterprise</span>
+            <span style="background:#dbeafe;color:#1e40af;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;">50+ Languages</span>
+            <span style="background:#fef3c7;color:#92400e;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;">Free — LGPL-3</span>
         </div>
-        <p><strong>Auto Translation</strong> is a free Odoo 17 module that automatically translates Odoo <code>.po</code> localization files using AI engines — Hugging Face or DeepL. No manual string-by-string work needed.</p>
-        <p>Upload a <code>.po</code> file, select the target language, click <strong>Translate</strong>, and download or import the result directly into Odoo — all in under a minute.</p>
+        <p style="color:#4a5568;margin-bottom:8px;"><strong>Auto Translation</strong> is a free Odoo 17 module that automatically translates Odoo <code style="background:#f1f0ff;color:#5b21b6;padding:1px 5px;border-radius:4px;font-size:12px;">.po</code> localization files using AI engines — Hugging Face or DeepL. No manual string-by-string work needed.</p>
+        <p style="color:#4a5568;margin:0;">Upload a .po file, select the target language, click <strong>Translate</strong>, and download or import the result directly into Odoo — all in under a minute.</p>
     </div>
 
-    <div class="section">
-        <h2>Features</h2>
-        <div class="feature-grid">
-            <div class="feature-card"><h3>Dashboard</h3><p>KPI overview of all jobs, success rate, top language and recent activity.</p></div>
-            <div class="feature-card"><h3>Real-time Progress Bar</h3><p>Live percentage and string count updates while translation is running.</p></div>
-            <div class="feature-card"><h3>One-click Translation</h3><p>Upload any Odoo .po file and translate all strings automatically.</p></div>
-            <div class="feature-card"><h3>Dual AI Engine</h3><p>Hugging Face (free, 50 languages) or DeepL (high quality, 30+ languages).</p></div>
-            <div class="feature-card"><h3>Auto Locale Code</h3><p>Computes standard codes like fa_IR, tr_TR, ps_AF from your selection.</p></div>
-            <div class="feature-card"><h3>Tag-safe Translation</h3><p>HTML and XML markup inside strings is preserved exactly.</p></div>
-            <div class="feature-card"><h3>Direct Odoo Import</h3><p>Import the translated file into Odoo's translation system in one click.</p></div>
-            <div class="feature-card"><h3>Translation History</h3><p>Full audit trail with search, filters, group-by and chatter.</p></div>
-            <div class="feature-card"><h3>Secure API Keys</h3><p>Credentials stored in ir.config_parameter — never in source files.</p></div>
+    <!-- Features -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Features</p>
+        <table style="width:100%;border-collapse:collapse;">
+            <tr>
+                <td style="width:33%;padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Dashboard</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">KPI overview of all jobs, success rate, top language and recent activity.</p>
+                    </div>
+                </td>
+                <td style="width:33%;padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Real-time Progress Bar</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Live percentage and string count updates while translation is running.</p>
+                    </div>
+                </td>
+                <td style="width:33%;padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">One-click Translation</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Upload any Odoo .po file and translate all strings automatically.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Dual AI Engine</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Hugging Face (free, 50 languages) or DeepL (high quality, 30+ languages).</p>
+                    </div>
+                </td>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Auto Locale Code</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Computes standard codes like fa_IR, tr_TR, ps_AF automatically.</p>
+                    </div>
+                </td>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Tag-safe Translation</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">HTML and XML markup inside strings is preserved exactly.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Direct Odoo Import</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Import the translated file into Odoo's translation system in one click.</p>
+                    </div>
+                </td>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Translation History</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Full audit trail with search, filters, group-by and chatter.</p>
+                    </div>
+                </td>
+                <td style="padding:6px 8px;vertical-align:top;">
+                    <div style="background:#f8f7ff;border-left:4px solid #7c3aed;border-radius:6px;padding:12px;">
+                        <p style="font-size:13px;font-weight:700;color:#5b21b6;margin:0 0 4px;">Secure API Keys</p>
+                        <p style="font-size:12.5px;color:#6b7280;margin:0;">Credentials stored in ir.config_parameter — never in source files.</p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Engines -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Translation Engines</p>
+        <table style="width:100%;border-collapse:collapse;">
+            <tr>
+                <td style="width:50%;padding:0 8px 0 0;vertical-align:top;">
+                    <div style="background:#f8f7ff;border:1px solid #c4b5fd;border-radius:10px;padding:18px;">
+                        <p style="font-size:16px;font-weight:700;color:#6d28d9;margin:0 0 10px;">Hugging Face</p>
+                        <ul style="padding-left:16px;font-size:13px;color:#4a5568;margin:0;">
+                            <li style="margin-bottom:4px;">Free to use with a free account</li>
+                            <li style="margin-bottom:4px;">Model: mbart-large-50-many-to-many-mmt</li>
+                            <li style="margin-bottom:4px;">Supports 50 languages</li>
+                            <li style="margin-bottom:4px;">Monthly credit limit on free tier</li>
+                            <li>Token: huggingface.co/settings/tokens</li>
+                        </ul>
+                    </div>
+                </td>
+                <td style="width:50%;padding:0 0 0 8px;vertical-align:top;">
+                    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:18px;">
+                        <p style="font-size:16px;font-weight:700;color:#16a34a;margin:0 0 10px;">DeepL</p>
+                        <ul style="padding-left:16px;font-size:13px;color:#4a5568;margin:0;">
+                            <li style="margin-bottom:4px;">Higher quality translations</li>
+                            <li style="margin-bottom:4px;">Free tier: 500,000 characters/month</li>
+                            <li style="margin-bottom:4px;">Supports 30+ languages</li>
+                            <li style="margin-bottom:4px;">Recommended for production use</li>
+                            <li>Key: deepl.com/pro-api</li>
+                        </ul>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Screenshots -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Screenshots</p>
+
+        <p style="font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px;">Dashboard — KPI overview and recent jobs</p>
+        <img src="Dashboard.png" alt="Dashboard" style="width:100%;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:22px;display:block;"/>
+
+        <p style="font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px;">Step 1 — Export the .po file from your Odoo module</p>
+        <img src="Export the Orginal PO File.png" alt="Export PO file" style="width:100%;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:22px;display:block;"/>
+
+        <p style="font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px;">Step 2 — Configure your API token in Settings</p>
+        <img src="set the api token.png" alt="Set API token" style="width:100%;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:22px;display:block;"/>
+
+        <p style="font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px;">Step 3 — Translation completed</p>
+        <img src="Translation Completed.png" alt="Translation completed" style="width:100%;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:22px;display:block;"/>
+
+        <p style="font-size:11px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px;">Translation history with group by and filters</p>
+        <img src="Completed Translation Group by.png" alt="History group by" style="width:100%;border-radius:8px;border:1px solid #e2e8f0;display:block;"/>
+    </div>
+
+    <!-- Installation -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Installation</p>
+
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+            <div style="flex-shrink:0;width:28px;height:28px;background:#7c3aed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;line-height:28px;">1</div>
+            <div>
+                <p style="font-size:14px;font-weight:600;color:#2d3748;margin:0 0 4px;">Install Python dependencies</p>
+                <div style="background:#1e1e2e;color:#cdd6f4;border-radius:6px;padding:10px 14px;font-family:'Courier New',monospace;font-size:13px;">pip install polib requests</div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+            <div style="flex-shrink:0;width:28px;height:28px;background:#7c3aed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;line-height:28px;">2</div>
+            <div>
+                <p style="font-size:14px;font-weight:600;color:#2d3748;margin:0 0 4px;">Copy module to your addons path</p>
+                <div style="background:#1e1e2e;color:#cdd6f4;border-radius:6px;padding:10px 14px;font-family:'Courier New',monospace;font-size:13px;">cp -r auto_translation /path/to/custom_addons/</div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-start;">
+            <div style="flex-shrink:0;width:28px;height:28px;background:#7c3aed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;line-height:28px;">3</div>
+            <div>
+                <p style="font-size:14px;font-weight:600;color:#2d3748;margin:0 0 4px;">Restart Odoo and install</p>
+                <p style="font-size:13px;color:#6b7280;margin:0;">Go to <strong>Apps</strong> &rarr; search <strong>Auto Translation</strong> &rarr; click <strong>Install</strong></p>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+            <div style="flex-shrink:0;width:28px;height:28px;background:#7c3aed;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;text-align:center;line-height:28px;">4</div>
+            <div>
+                <p style="font-size:14px;font-weight:600;color:#2d3748;margin:0 0 4px;">Configure API credentials</p>
+                <p style="font-size:13px;color:#6b7280;margin:0;">Go to <strong>Settings &rarr; Auto Translation</strong> &rarr; enter your token or API key &rarr; Save</p>
+            </div>
         </div>
     </div>
 
-    <div class="section">
-        <h2>Translation Engines</h2>
-        <div class="engine-row">
-            <div class="engine-card hf">
-                <h3>Hugging Face</h3>
-                <ul>
-                    <li>Free to use with a free account</li>
-                    <li>Model: mbart-large-50-many-to-many-mmt</li>
-                    <li>Supports 50 languages</li>
-                    <li>Monthly credit limit on free tier</li>
-                    <li>Token: huggingface.co/settings/tokens</li>
-                </ul>
-            </div>
-            <div class="engine-card deepl">
-                <h3>DeepL</h3>
-                <ul>
-                    <li>Higher quality translations</li>
-                    <li>Free tier: 500,000 characters/month</li>
-                    <li>Supports 30+ languages</li>
-                    <li>Recommended for production use</li>
-                    <li>Key: deepl.com/pro-api</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Screenshots</h2>
-        <div class="screenshots">
-            <div class="screenshot-item">
-                <p>Dashboard — KPI overview and recent jobs</p>
-                <img src="Dashboard.png" alt="Dashboard"/>
-            </div>
-            <div class="screenshot-item">
-                <p>Step 1 — Export the .po file from your Odoo module</p>
-                <img src="Export the Orginal PO File.png" alt="Export PO file"/>
-            </div>
-            <div class="screenshot-item">
-                <p>Step 2 — Configure your API token in Settings</p>
-                <img src="set the api token.png" alt="Set API token"/>
-            </div>
-            <div class="screenshot-item">
-                <p>Step 3 — Translation completed with download and import options</p>
-                <img src="Translation Completed.png" alt="Translation completed"/>
-            </div>
-            <div class="screenshot-item">
-                <p>Translation history with group by and filters</p>
-                <img src="Completed Translation Group by.png" alt="History group by"/>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Installation</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div class="step-body">
-                    <h3>Install Python dependencies</h3>
-                    <div class="code-block">pip install polib requests</div>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div class="step-body">
-                    <h3>Copy module to your addons path</h3>
-                    <div class="code-block">cp -r auto_translation /path/to/custom_addons/</div>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div class="step-body">
-                    <h3>Restart Odoo and install</h3>
-                    <p>Go to <strong>Apps</strong> → search <strong>Auto Translation</strong> → click <strong>Install</strong></p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <div class="step-body">
-                    <h3>Configure API credentials</h3>
-                    <p>Go to <strong>Settings → Auto Translation</strong> → enter your token or API key → Save</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Supported Languages</h2>
-        <table class="lang-table">
-            <thead><tr><th>Language</th><th>Code</th><th>Hugging Face</th><th>DeepL</th></tr></thead>
+    <!-- Languages -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Supported Languages</p>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead>
+                <tr>
+                    <th style="background:#7c3aed;color:#fff;padding:8px 12px;text-align:left;font-weight:600;">Language</th>
+                    <th style="background:#7c3aed;color:#fff;padding:8px 12px;text-align:left;font-weight:600;">Code</th>
+                    <th style="background:#7c3aed;color:#fff;padding:8px 12px;text-align:left;font-weight:600;">Hugging Face</th>
+                    <th style="background:#7c3aed;color:#fff;padding:8px 12px;text-align:left;font-weight:600;">DeepL</th>
+                </tr>
+            </thead>
             <tbody>
-                <tr><td>Arabic</td><td>ar</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Chinese (Simplified)</td><td>zh</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Dutch</td><td>nl</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>French</td><td>fr</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>German</td><td>de</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Hindi</td><td>hi</td><td>Yes</td><td>—</td></tr>
-                <tr><td>Italian</td><td>it</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Japanese</td><td>ja</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Korean</td><td>ko</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Persian / Dari</td><td>fa</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Pashto</td><td>ps</td><td>Yes (fa fallback)</td><td>—</td></tr>
-                <tr><td>Polish</td><td>pl</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Portuguese</td><td>pt</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Russian</td><td>ru</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Spanish</td><td>es</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Turkish</td><td>tr</td><td>Yes</td><td>Yes</td></tr>
-                <tr><td>Ukrainian</td><td>uk</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Arabic</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">ar</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr style="background:#f9f8ff;"><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Chinese (Simplified)</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">zh</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">French</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">fr</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr style="background:#f9f8ff;"><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">German</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">de</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Persian / Dari</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">fa</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr style="background:#f9f8ff;"><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Pashto</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">ps</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#9ca3af;">—</td></tr>
+                <tr><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Russian</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">ru</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr style="background:#f9f8ff;"><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Spanish</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">es</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Turkish</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">tr</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
+                <tr style="background:#f9f8ff;"><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">Ukrainian</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#4a5568;">uk</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td><td style="padding:7px 12px;border-bottom:1px solid #e8ecef;color:#16a34a;font-weight:600;">Yes</td></tr>
             </tbody>
         </table>
     </div>
 
-    <div class="section">
-        <h2>Troubleshooting</h2>
-        <div class="trouble-item">
-            <h3>HTTP 402 — Credits depleted</h3>
-            <p>Your Hugging Face free monthly credits are exhausted. Switch to DeepL (500,000 chars/month free) or upgrade to HuggingFace PRO.</p>
+    <!-- Troubleshooting -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Troubleshooting</p>
+
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:8px;padding:12px 16px;margin-bottom:10px;">
+            <p style="font-size:13px;font-weight:700;color:#c2410c;margin:0 0 3px;">HTTP 402 — Credits depleted</p>
+            <p style="font-size:12.5px;color:#7c2d12;margin:0;">Your Hugging Face free monthly credits are exhausted. Switch to DeepL (500,000 chars/month free) or upgrade to HuggingFace PRO.</p>
         </div>
-        <div class="trouble-item">
-            <h3>HTTP 403 — Insufficient permissions</h3>
-            <p>Create a new token at huggingface.co/settings/tokens and enable "Make calls to Inference Providers".</p>
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:8px;padding:12px 16px;margin-bottom:10px;">
+            <p style="font-size:13px;font-weight:700;color:#c2410c;margin:0 0 3px;">HTTP 403 — Insufficient permissions</p>
+            <p style="font-size:12.5px;color:#7c2d12;margin:0;">Create a new token at huggingface.co/settings/tokens and enable "Make calls to Inference Providers".</p>
         </div>
-        <div class="trouble-item">
-            <h3>Import into Odoo fails</h3>
-            <p>Activate the target language first: Settings &rarr; Translations &rarr; Languages. Then retry the import.</p>
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:8px;padding:12px 16px;margin-bottom:10px;">
+            <p style="font-size:13px;font-weight:700;color:#c2410c;margin:0 0 3px;">Import into Odoo fails</p>
+            <p style="font-size:12.5px;color:#7c2d12;margin:0;">Activate the target language first: Settings &rarr; Translations &rarr; Languages. Then retry the import.</p>
         </div>
-        <div class="trouble-item">
-            <h3>Token reset after module upgrade</h3>
-            <p>Fixed in v17.0.1.0.0+ — API keys use noupdate="1" so upgrades never overwrite saved tokens.</p>
+        <div style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #f97316;border-radius:8px;padding:12px 16px;">
+            <p style="font-size:13px;font-weight:700;color:#c2410c;margin:0 0 3px;">Token reset after module upgrade</p>
+            <p style="font-size:12.5px;color:#7c2d12;margin:0;">Fixed in v17.0.1.0.0+ — API keys use noupdate="1" so upgrades never overwrite saved tokens.</p>
         </div>
     </div>
 
-    <div class="section">
-        <h2>Changelog</h2>
-        <div class="changelog-item">
-            <div class="version">v17.0.2.0.0 — April 2026</div>
-            <ul>
-                <li>Professional dashboard with KPI cards and recent jobs table</li>
-                <li>Real-time progress bar with DB savepoint and HTTP polling</li>
-                <li>Search view with 7 filters and 5 group-by options on history</li>
-                <li>View Translation History button in wizard after completion</li>
+    <!-- Changelog -->
+    <div style="padding:32px 0;border-bottom:1px solid #e8ecef;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Changelog</p>
+
+        <div style="border-left:3px solid #7c3aed;padding-left:16px;margin-bottom:18px;">
+            <p style="font-size:13px;font-weight:700;color:#7c3aed;margin:0 0 6px;">v17.0.2.0.0 — April 2026</p>
+            <ul style="padding-left:16px;font-size:13px;color:#4a5568;margin:0;">
+                <li style="margin-bottom:3px;">Professional dashboard with KPI cards and recent jobs table</li>
+                <li style="margin-bottom:3px;">Real-time progress bar with DB savepoint and HTTP polling</li>
+                <li style="margin-bottom:3px;">Search view with 7 filters and 5 group-by options on history</li>
+                <li style="margin-bottom:3px;">View Translation History button in wizard after completion</li>
                 <li>Dashboard set as default landing page for the app</li>
             </ul>
         </div>
-        <div class="changelog-item">
-            <div class="version">v17.0.1.0.0 — April 2026</div>
-            <ul>
-                <li>Initial release with Hugging Face and DeepL engine support</li>
-                <li>Translation wizard with locale code auto-generation</li>
-                <li>Translation history with chatter and audit trail</li>
-                <li>Direct Odoo import via odoo.tools.translate.trans_load</li>
+        <div style="border-left:3px solid #7c3aed;padding-left:16px;">
+            <p style="font-size:13px;font-weight:700;color:#7c3aed;margin:0 0 6px;">v17.0.1.0.0 — April 2026</p>
+            <ul style="padding-left:16px;font-size:13px;color:#4a5568;margin:0;">
+                <li style="margin-bottom:3px;">Initial release with Hugging Face and DeepL engine support</li>
+                <li style="margin-bottom:3px;">Translation wizard with locale code auto-generation</li>
+                <li style="margin-bottom:3px;">Translation history with chatter and audit trail</li>
                 <li>Secure API key storage with noupdate="1"</li>
             </ul>
         </div>
     </div>
 
-    <div class="section">
-        <h2>Support</h2>
-        <div class="support-card">
-            <h3>FOITECH — Digital Solutions</h3>
-            <div class="support-row">
-                <div class="support-item"><strong>Author</strong>Faridullah Qaderi</div>
-                <div class="support-item"><strong>Email</strong>faridullahqaderi54@gmail.com</div>
-                <div class="support-item"><strong>Phone</strong>+93 788 707 479</div>
-                <div class="support-item"><strong>Country</strong>Afghanistan</div>
-                <div class="support-item"><strong>License</strong>LGPL-3 (Free)</div>
-                <div class="support-item"><strong>Version</strong>17.0.2.0.0</div>
-            </div>
+    <!-- Support -->
+    <div style="padding:32px 0;">
+        <p style="font-size:20px;font-weight:700;color:#1a0a4a;border-bottom:3px solid #7c3aed;display:inline-block;padding-bottom:6px;margin-bottom:14px;">Support</p>
+        <div style="background:linear-gradient(135deg,#1a0845,#2d0a6a);border-radius:12px;padding:26px;">
+            <p style="font-size:16px;font-weight:700;color:#c4b5fd;margin:0 0 14px;">FOITECH — Digital Solutions</p>
+            <table style="border-collapse:collapse;">
+                <tr>
+                    <td style="padding:4px 28px 4px 0;vertical-align:top;">
+                        <p style="font-size:11px;color:#a78bfa;text-transform:uppercase;font-weight:700;margin:0 0 2px;letter-spacing:0.4px;">Author</p>
+                        <p style="font-size:13px;color:#e2d9ff;margin:0;">Faridullah Qaderi</p>
+                    </td>
+                    <td style="padding:4px 28px 4px 0;vertical-align:top;">
+                        <p style="font-size:11px;color:#a78bfa;text-transform:uppercase;font-weight:700;margin:0 0 2px;letter-spacing:0.4px;">Email</p>
+                        <p style="font-size:13px;color:#e2d9ff;margin:0;">faridullahqaderi54@gmail.com</p>
+                    </td>
+                    <td style="padding:4px 28px 4px 0;vertical-align:top;">
+                        <p style="font-size:11px;color:#a78bfa;text-transform:uppercase;font-weight:700;margin:0 0 2px;letter-spacing:0.4px;">Phone</p>
+                        <p style="font-size:13px;color:#e2d9ff;margin:0;">+93 788 707 479</p>
+                    </td>
+                    <td style="padding:4px 28px 4px 0;vertical-align:top;">
+                        <p style="font-size:11px;color:#a78bfa;text-transform:uppercase;font-weight:700;margin:0 0 2px;letter-spacing:0.4px;">License</p>
+                        <p style="font-size:13px;color:#e2d9ff;margin:0;">LGPL-3 — Free</p>
+                    </td>
+                    <td style="padding:4px 0;vertical-align:top;">
+                        <p style="font-size:11px;color:#a78bfa;text-transform:uppercase;font-weight:700;margin:0 0 2px;letter-spacing:0.4px;">Version</p>
+                        <p style="font-size:13px;color:#e2d9ff;margin:0;">17.0.2.0.0</p>
+                    </td>
+                </tr>
+            </table>
         </div>
     </div>
 
 </div>
 
-<div class="footer">
-    <strong>Auto Translation</strong> for Odoo 17 &nbsp;·&nbsp;
-    by <strong>Faridullah Qaderi</strong> &nbsp;·&nbsp;
-    FOITECH - Digital Solutions &nbsp;·&nbsp;
-    LGPL-3 — Free
+<!-- Footer -->
+<div style="background:#0f0830;color:#94a3b8;text-align:center;padding:18px;font-size:12.5px;">
+    <strong style="color:#c4b5fd;">Auto Translation</strong> for Odoo 17 &nbsp;·&nbsp;
+    by <strong style="color:#c4b5fd;">Faridullah Qaderi</strong> &nbsp;·&nbsp;
+    FOITECH - Digital Solutions &nbsp;·&nbsp; LGPL-3 — Free
 </div>
 
 </body>
